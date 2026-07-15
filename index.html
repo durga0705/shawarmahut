@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shawarma Hut — Authentic, fresh, juicy shawarma in Nagapattinam. 100% Halal certified. Crafted with fire & spice. Now order online via WhatsApp!">
+  <meta name="keywords" content="shawarma, halal, Nagapattinam, restaurant, shawarma hut, chicken shawarma, food online, order shawarma">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Shawarma Hut — Order Online &bull; Fresh &bull; Juicy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+  <!-- Page Loader -->
+  <div class="page-loader">
+    <div class="loader-content">
+      <div class="loader-logo">SH</div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#" class="nav-logo">
+        <div class="logo-circle">SH</div>
+        <span class="logo-text">Shawarma Hut</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <a href="#trending">Trending</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="nav-order-btn" onclick="toggleCart(true)">Cart (<span class="cart-count">0</span>)</button>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Floating/Nav Cart Toggle Icon -->
+        <button class="nav-cart-toggle" onclick="toggleCart(true)" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count-badge cart-count">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        100% Halal Certified
+      </div>
+      <h1 class="hero-title">Shawarma<br>Hut</h1>
+      <p class="hero-subtitle">Authentic &bull; Fresh &bull; Juicy</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Order Menu</a>
+        <a href="#combos" class="btn-outline">Popular Combos</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="6" data-suffix="+">0</div>
+        <div class="stat-label">Shawarma Styles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="100" data-suffix="%">0</div>
+        <div class="stat-label">Halal Certified</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="0" data-suffix="">Fresh</div>
+        <div class="stat-label">Daily Ingredients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="90" data-prefix="₹">0</div>
+        <div class="stat-label">Starting Price</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MENU SECTION ========== -->
+  <section id="menu">
+    <div class="section-header reveal">
+      <span class="section-tag">— Online Ordering —</span>
+      <h2 class="section-title">Crafted with Fire &amp; Spice</h2>
+    </div>
+
+    <!-- MAIN MENU SECTION TABS (Food vs Beverages) -->
+    <div class="menu-main-tabs reveal">
+      <button class="main-tab-btn active" data-group="shawarma">Shawarma Specialties</button>
+      <button class="main-tab-btn" data-group="beverages">Juice &amp; Dessert Bar</button>
+    </div>
+
+    <!-- SUB-TABS: SHAWARMA GROUP -->
+    <div class="menu-tabs-wrapper">
+      <button class="tabs-scroll-arrow tabs-scroll-left" aria-label="Scroll categories left" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="menu-tabs active-group" id="shawarma-tabs" role="tablist">
+        <button class="tab-btn active" data-category="shawarma-roll">Shawarma Roll</button>
+        <button class="tab-btn" data-category="full-meat-roll">Full Meat Roll</button>
+        <button class="tab-btn" data-category="pot-shawarma">Pot Shawarma</button>
+        <button class="tab-btn" data-category="mug-shawarma">Mug Shawarma</button>
+        <button class="tab-btn" data-category="plate-shawarma">Plate Shawarma</button>
+        <button class="tab-btn" data-category="monster-mug">Monster Mug Shawarma</button>
+      </div>
+      <button class="tabs-scroll-arrow tabs-scroll-right" aria-label="Scroll categories right" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- SUB-TABS: BEVERAGE GROUP -->
+    <div class="menu-tabs-wrapper">
+      <button class="tabs-scroll-arrow tabs-scroll-left" aria-label="Scroll categories left" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="menu-tabs" id="beverages-tabs" role="tablist">
+        <button class="tab-btn" data-category="fresh-juice">Fresh Juice</button>
+        <button class="tab-btn" data-category="flavoured-lime">Flavoured Lime</button>
+        <button class="tab-btn" data-category="mojito">Mojito</button>
+        <button class="tab-btn" data-category="lassi">Lassi</button>
+        <button class="tab-btn" data-category="sharja">Sharja</button>
+        <button class="tab-btn" data-category="milkshake">Milkshake</button>
+        <button class="tab-btn" data-category="special-shakes">Special Shakes</button>
+        <button class="tab-btn" data-category="dry-fruits-shake">Dry Fruits Shake</button>
+        <button class="tab-btn" data-category="fruits-milkshake">Fruits Milkshake</button>
+        <button class="tab-btn" data-category="ice-creams">Ice Creams</button>
+      </div>
+      <button class="tabs-scroll-arrow tabs-scroll-right" aria-label="Scroll categories right" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="menu-container">
+
+      <!-- ==================== SHAWARMA CATEGORIES ==================== -->
+      <!-- Shawarma Roll -->
+      <div class="menu-category active" data-category="shawarma-roll">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="sh-roll-reg" data-name="Regular Shawarma Roll" data-price="90" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹90</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="sh-roll-tan" data-name="Tandoori Shawarma Roll" data-price="100" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹100</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="sh-roll-peri" data-name="Peri Peri Shawarma Roll" data-price="100" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹100</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="sh-roll-sch" data-name="Schezwan Shawarma Roll" data-price="100" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot blue"></span>
+              <div class="card-info">
+                <span class="card-name">Schezwan</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹100</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="sh-roll-mex" data-name="Mexican Shawarma Roll" data-price="100" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot teal"></span>
+              <div class="card-info">
+                <span class="card-name">Mexican</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹100</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="sh-roll-spl" data-name="Special Shawarma Roll" data-price="120" data-category="Shawarma Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special</span>
+                <span class="card-category">Shawarma Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹120</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Meat Roll -->
+      <div class="menu-category" data-category="full-meat-roll">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="fm-roll-reg" data-name="Regular Full Meat Roll" data-price="130" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹130</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="fm-roll-tan" data-name="Tandoori Full Meat Roll" data-price="140" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹140</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="fm-roll-peri" data-name="Peri Peri Full Meat Roll" data-price="140" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹140</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="fm-roll-sch" data-name="Schezwan Full Meat Roll" data-price="140" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot blue"></span>
+              <div class="card-info">
+                <span class="card-name">Schezwan Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹140</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="fm-roll-mex" data-name="Mexican Full Meat Roll" data-price="140" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot teal"></span>
+              <div class="card-info">
+                <span class="card-name">Mexican Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹140</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="fm-roll-spl" data-name="Special Full Meat Roll" data-price="160" data-category="Full Meat Roll" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special Meat</span>
+                <span class="card-category">Full Meat Roll</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹160</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pot Shawarma -->
+      <div class="menu-category" data-category="pot-shawarma">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="pot-reg" data-name="Regular Pot Shawarma" data-price="150" data-category="Pot Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular Pot</span>
+                <span class="card-category">Pot Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹150</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="pot-tan" data-name="Tandoori Pot Shawarma" data-price="160" data-category="Pot Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori Pot</span>
+                <span class="card-category">Pot Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹160</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="pot-peri" data-name="Peri Peri Pot Shawarma" data-price="160" data-category="Pot Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri Pot</span>
+                <span class="card-category">Pot Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹160</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="pot-spl" data-name="Special Pot Shawarma" data-price="180" data-category="Pot Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special Pot</span>
+                <span class="card-category">Pot Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹180</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mug Shawarma -->
+      <div class="menu-category" data-category="mug-shawarma">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="mug-reg" data-name="Regular Mug Shawarma" data-price="120" data-category="Mug Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular Mug</span>
+                <span class="card-category">Mug Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹120</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mug-tan" data-name="Tandoori Mug Shawarma" data-price="130" data-category="Mug Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori Mug</span>
+                <span class="card-category">Mug Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹130</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mug-peri" data-name="Peri Peri Mug Shawarma" data-price="130" data-category="Mug Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri Mug</span>
+                <span class="card-category">Mug Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹130</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mug-spl" data-name="Special Mug Shawarma" data-price="150" data-category="Mug Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special Mug</span>
+                <span class="card-category">Mug Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹150</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plate Shawarma -->
+      <div class="menu-category" data-category="plate-shawarma">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="plt-reg" data-name="Regular Plate Shawarma" data-price="180" data-category="Plate Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular Plate</span>
+                <span class="card-category">Plate Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹180</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="plt-tan" data-name="Tandoori Plate Shawarma" data-price="200" data-category="Plate Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori Plate</span>
+                <span class="card-category">Plate Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹200</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="plt-peri" data-name="Peri Peri Plate Shawarma" data-price="200" data-category="Plate Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri Plate</span>
+                <span class="card-category">Plate Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹200</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="plt-spl" data-name="Special Plate Shawarma" data-price="230" data-category="Plate Shawarma" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special Plate</span>
+                <span class="card-category">Plate Shawarma</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹230</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monster Mug Shawarma -->
+      <div class="menu-category" data-category="monster-mug">
+        <div class="menu-grid">
+          <div class="menu-card" data-id="mon-reg" data-name="Regular Monster Mug" data-price="200" data-category="Monster Mug" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Regular Monster</span>
+                <span class="card-category">Monster Mug</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹200</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mon-tan" data-name="Tandoori Monster Mug" data-price="220" data-category="Monster Mug" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot nonveg"></span>
+              <div class="card-info">
+                <span class="card-name">Tandoori Monster</span>
+                <span class="card-category">Monster Mug</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹220</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mon-peri" data-name="Peri Peri Monster Mug" data-price="220" data-category="Monster Mug" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot orange"></span>
+              <div class="card-info">
+                <span class="card-name">Peri Peri Monster</span>
+                <span class="card-category">Monster Mug</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹220</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <div class="menu-card" data-id="mon-spl" data-name="Special Monster Mug" data-price="250" data-category="Monster Mug" data-type="nonveg">
+            <div class="card-header">
+              <span class="card-dot purple"></span>
+              <div class="card-info">
+                <span class="card-name">Special Monster</span>
+                <span class="card-category">Monster Mug</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹250</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ==================== BEVERAGE & DESSERT CATEGORIES ==================== -->
+      <!-- Fresh Juice -->
+      <div class="menu-category" data-category="fresh-juice">
+        <div class="menu-grid">
+          <!-- Lemon Soda - 40 -->
+          <div class="menu-card" data-id="bev-lem-soda" data-name="Lemon Soda" data-price="40" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Lemon Soda</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹40</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Muskmelon Juice - 40 -->
+          <div class="menu-card" data-id="bev-musk" data-name="Muskmelon Juice" data-price="40" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Muskmelon Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹40</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Pineapple Juice - 50 -->
+          <div class="menu-card" data-id="bev-pine" data-name="Pineapple Juice" data-price="50" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Pineapple Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹50</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Watermelon Juice - 50 -->
+          <div class="menu-card" data-id="bev-water" data-name="Watermelon Juice" data-price="50" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Watermelon Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹50</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Mosambi Juice - 50 -->
+          <div class="menu-card" data-id="bev-mosambi" data-name="Mosambi Juice" data-price="50" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Mosambi Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹50</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Grape Juice - 50 -->
+          <div class="menu-card" data-id="bev-grape" data-name="Grape Juice" data-price="50" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Grape Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹50</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Papaya Juice - 60 -->
+          <div class="menu-card" data-id="bev-papaya" data-name="Papaya Juice" data-price="60" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Papaya Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹60</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Orange Juice - 60 -->
+          <div class="menu-card" data-id="bev-orange" data-name="Orange Juice" data-price="60" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Orange Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹60</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Apple Juice - 70 -->
+          <div class="menu-card" data-id="bev-apple" data-name="Apple Juice" data-price="70" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Apple Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹70</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Chikoo Juice - 60 -->
+          <div class="menu-card" data-id="bev-chikoo" data-name="Chikoo Juice" data-price="60" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Chikoo Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹60</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Mango Juice - 60 -->
+          <div class="menu-card" data-id="bev-mango" data-name="Mango Juice" data-price="60" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Mango Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹60</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Pomegranate Juice - 80 -->
+          <div class="menu-card" data-id="bev-pom" data-name="Pomegranate Juice" data-price="80" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Pomegranate Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹80</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Avocado Juice - 90 -->
+          <div class="menu-card" data-id="bev-avo" data-name="Avocado Juice" data-price="90" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Avocado Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹90</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+          <!-- Arabian Grape Juice - 90 -->
+          <div class="menu-card" data-id="bev-arab-grape" data-name="Arabian Grape Juice" data-price="90" data-category="Fresh Juice" data-type="veg">
+            <div class="card-header">
+              <span class="card-dot veg"></span>
+              <div class="card-info">
+                <span class="card-name">Arabian Grape Juice</span>
+                <span class="card-category">Fresh Juice</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="card-price">₹90</span>
+              <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flavoured Lime -->
+      <div class="menu-category" data-category="flavoured-lime">
+        <div class="menu-grid">
+          <!-- Iterate all 12 limes (Mint, Green, Strawberry, Blue, Lychee, Mango, Blueberry, Grape, Elachi, Orange, Ginger, Special) -> all ₹30 -->
+          <script>
+            const limes = ["Mint", "Green", "Strawberry", "Blue", "Lychee", "Mango", "Blueberry", "Grape", "Elachi", "Orange", "Ginger", "Special"];
+            limes.forEach(lime => {
+              document.write(`
+                <div class="menu-card" data-id="lime-${lime.toLowerCase()}" data-name="${lime} Lime" data-price="30" data-category="Flavoured Lime" data-type="veg">
+                  <div class="card-header">
+                    <span class="card-dot veg"></span>
+                    <div class="card-info">
+                      <span class="card-name">${lime} Lime</span>
+                      <span class="card-category">Flavoured Lime</span>
+                    </div>
+                  </div>
+                  <div class="card-action">
+                    <span class="card-price">₹30</span>
+                    <button class="add-to-cart-btn" aria-label="Add to cart">+</button>
+                  </div>
+                </div>
+              `);
+            });
+          </script>
+        </div>
+      </div>
+
+      <!-- Mojito -->
+      <div class="menu-category" data-category="mojito">
+        <div class="menu-grid">
+          <!-- Green Apple (70), Strawberry (70), Pineapple (70), Mango (70), Lychee (80), Lime & Mint (70), Blue Curacao (80), Blackcurrant (80), Blueberry (90) -->
+          <div class="menu-card" data-id="moj-green-apple" data-name="Green Apple Mojito" data-price="70" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Green Apple</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-strawberry" data-name="Strawberry Mojito" data-price="70" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Strawberry</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-pineapple" data-name="Pineapple Mojito" data-price="70" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Pineapple</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-mango" data-name="Mango Mojito" data-price="70" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mango</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-lychee" data-name="Lychee Mojito" data-price="80" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Lychee</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-lime-mint" data-name="Lime &amp; Mint Mojito" data-price="70" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Lime &amp; Mint</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-blue-cur" data-name="Blue Curacao Mojito" data-price="80" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Blue Curacao</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-blackcurrant" data-name="Blackcurrant Mojito" data-price="80" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Blackcurrant</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="moj-blueberry" data-name="Blueberry Mojito" data-price="90" data-category="Mojito" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Blueberry</span><span class="card-category">Mojito</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lassi -->
+      <div class="menu-category" data-category="lassi">
+        <div class="menu-grid">
+          <!-- Lassi (40), Sweet & Salt (40), Mint (50), Chilli (60), Chocolate (70), Banana (70), Mango (70), Strawberry (70), Butter (80) -->
+          <div class="menu-card" data-id="las-classic" data-name="Classic Lassi" data-price="40" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹40</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-sweet-salt" data-name="Sweet &amp; Salt Lassi" data-price="40" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Sweet &amp; Salt Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹40</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-mint" data-name="Mint Lassi" data-price="50" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mint Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹50</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-chilli" data-name="Chilli Lassi" data-price="60" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Chilli Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹60</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-chocolate" data-name="Chocolate Lassi" data-price="70" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Chocolate Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-banana" data-name="Banana Lassi" data-price="70" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Banana Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-mango" data-name="Mango Lassi" data-price="70" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mango Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-strawberry" data-name="Strawberry Lassi" data-price="70" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Strawberry Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="las-butter" data-name="Butter Lassi" data-price="80" data-category="Lassi" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Butter Lassi</span><span class="card-category">Lassi</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sharja -->
+      <div class="menu-category" data-category="sharja">
+        <div class="menu-grid">
+          <!-- Sharja (60), Spl Sharja (80), Vanilla Sharja (90), Chocolate Sharja (90) -->
+          <div class="menu-card" data-id="sha-regular" data-name="Sharja Shake" data-price="60" data-category="Sharja" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Sharja</span><span class="card-category">Sharja</span></div></div>
+            <div class="card-action"><span class="card-price">₹60</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="sha-spl" data-name="Special Sharja" data-price="80" data-category="Sharja" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Spl Sharja</span><span class="card-category">Sharja</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="sha-vanilla" data-name="Vanilla Sharja" data-price="90" data-category="Sharja" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Vanilla Sharja</span><span class="card-category">Sharja</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="sha-chocolate" data-name="Chocolate Sharja" data-price="90" data-category="Sharja" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Chocolate Sharja</span><span class="card-category">Sharja</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milkshake -->
+      <div class="menu-category" data-category="milkshake">
+        <div class="menu-grid">
+          <!-- Oreo (70), Cold Boost (70), Cold Horlicks (80), Cold Coffee (70), Kitkat (80), Dairy Milk (80) -->
+          <div class="menu-card" data-id="mil-oreo" data-name="Oreo Milkshake" data-price="70" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Oreo</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="mil-boost" data-name="Cold Boost" data-price="70" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Cold Boost</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="mil-horlicks" data-name="Cold Horlicks" data-price="80" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Cold Horlicks</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="mil-coffee" data-name="Cold Coffee" data-price="70" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Cold Coffee</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="mil-kitkat" data-name="Kitkat Milkshake" data-price="80" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Kitkat</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="mil-dairymilk" data-name="Dairy Milk Milkshake" data-price="80" data-category="Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Dairy Milk</span><span class="card-category">Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Shakes -->
+      <div class="menu-category" data-category="special-shakes">
+        <div class="menu-grid">
+          <!-- 20/20 (90), Oman Shake (90), Arabian Knight (90) -->
+          <div class="menu-card" data-id="sps-2020" data-name="20/20 Shake" data-price="90" data-category="Special Shakes" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">20/20</span><span class="card-category">Special Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="sps-oman" data-name="Oman Shake" data-price="90" data-category="Special Shakes" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Oman Shake</span><span class="card-category">Special Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="sps-knight" data-name="Arabian Knight Shake" data-price="90" data-category="Special Shakes" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Arabian Knight</span><span class="card-category">Special Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dry Fruits Shake -->
+      <div class="menu-category" data-category="dry-fruits-shake">
+        <div class="menu-grid">
+          <!-- Dates (90), Fig (90), Cashew (100), Badam (100), 1+2 (120), 143 Spl (120) -->
+          <div class="menu-card" data-id="dry-dates" data-name="Dates Shake" data-price="90" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Dates</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="dry-fig" data-name="Fig (Athi) Shake" data-price="90" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Fig (Athi)</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="dry-cashew" data-name="Cashew Shake" data-price="100" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Cashew</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="dry-badam" data-name="Badam Shake" data-price="100" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Badam</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="dry-one-two" data-name="1+2 Dry Fruits Shake" data-price="120" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">1+2</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹120</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="dry-one-four-three" data-name="143 Special Shake" data-price="120" data-category="Dry Fruits Shake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">143 Spl</span><span class="card-category">Dry Fruits Shake</span></div></div>
+            <div class="card-action"><span class="card-price">₹120</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fruits Milkshake -->
+      <div class="menu-category" data-category="fruits-milkshake">
+        <div class="menu-grid">
+          <!-- Papaya (70), Banana (70), Chikoo (70), Apple (90), Mango (90), Choco Banana (100), Choco Apple (100), Choco Mango (100), Banana Mango (100), Avocado (110), Mango Avocado (120) -->
+          <div class="menu-card" data-id="fms-papaya" data-name="Papaya Milkshake" data-price="70" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Papaya</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-banana" data-name="Banana Milkshake" data-price="70" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Banana</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-chikoo" data-name="Chikoo Milkshake" data-price="70" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Chikoo</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹70</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-apple" data-name="Apple Milkshake" data-price="90" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Apple</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-mango" data-name="Mango Milkshake" data-price="90" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mango</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-choc-ban" data-name="Choco Banana Milkshake" data-price="100" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Choco Banana</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-choc-app" data-name="Choco Apple Milkshake" data-price="100" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Choco Apple</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-choc-man" data-name="Choco Mango Milkshake" data-price="100" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Choco Mango</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-ban-man" data-name="Banana Mango Milkshake" data-price="100" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Banana Mango</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹100</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-avo" data-name="Avocado Milkshake" data-price="110" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Avocado</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹110</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="fms-man-avo" data-name="Mango Avocado Milkshake" data-price="120" data-category="Fruits Milkshake" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mango Avocado</span><span class="card-category">Fruits Milkshake</span></div></div>
+            <div class="card-action"><span class="card-price">₹120</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ice Creams -->
+      <div class="menu-category" data-category="ice-creams">
+        <div class="menu-grid">
+          <!-- Vanilla (50), Chocolate (50), Strawberry (50), Butterscotch (60), Blackcurrant (60), Mango (60), Pista (50), 2 in 1 (80), 3 in 1 (110), 4 in 1 (140), Fruit Salad (90) -->
+          <div class="menu-card" data-id="ice-vanilla" data-name="Vanilla Ice Cream" data-price="50" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Vanilla</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹50</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-chocolate" data-name="Chocolate Ice Cream" data-price="50" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Chocolate</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹50</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-strawberry" data-name="Strawberry Ice Cream" data-price="50" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Strawberry</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹50</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-butterscotch" data-name="Butterscotch Ice Cream" data-price="60" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Butterscotch</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹60</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-blackcurrant" data-name="Blackcurrant Ice Cream" data-price="60" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Blackcurrant</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹60</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-mango" data-name="Mango Ice Cream" data-price="60" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Mango</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹60</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-pista" data-name="Pista Ice Cream" data-price="50" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Pista</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹50</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-2in1" data-name="2 in 1 Ice Cream" data-price="80" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">2 in 1</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹80</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-3in1" data-name="3 in 1 Ice Cream" data-price="110" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">3 in 1</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹110</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-4in1" data-name="4 in 1 Ice Cream" data-price="140" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">4 in 1</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹140</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+          <div class="menu-card" data-id="ice-salad" data-name="Fruit Salad Ice Cream" data-price="90" data-category="Ice Creams" data-type="veg">
+            <div class="card-header"><span class="card-dot veg"></span><div class="card-info"><span class="card-name">Fruit Salad</span><span class="card-category">Ice Cream</span></div></div>
+            <div class="card-action"><span class="card-price">₹90</span><button class="add-to-cart-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== COMBO & RECOMMENDATIONS SECTION ========== -->
+  <section id="combos">
+    <div class="section-header reveal">
+      <span class="section-tag">— Value Deals —</span>
+      <h2 class="section-title">Most Popular Combos</h2>
+    </div>
+
+    <div class="combos-grid container">
+      <!-- Combo 1 -->
+      <div class="combo-card reveal">
+        <div class="combo-badge">Recommended</div>
+        <div class="combo-info">
+          <h3>Tandoori Feast Combo</h3>
+          <p class="combo-desc">Tandoori Shawarma Roll + Blue Curacao Mojito</p>
+          <div class="combo-items-list">
+            <span>◆ 1x Tandoori Shawarma Roll</span>
+            <span>◆ 1x Blue Curacao Mojito</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-price">₹180</span>
+          <button class="btn-primary add-combo-btn" onclick="addComboToCart('sh-roll-tan', 'moj-blue-cur')">Add Combo</button>
+        </div>
+      </div>
+
+      <!-- Combo 2 -->
+      <div class="combo-card reveal">
+        <div class="combo-badge">Bestseller Combo</div>
+        <div class="combo-info">
+          <h3>Royal Platter Combo</h3>
+          <p class="combo-desc">Special Plate Shawarma + Mango Avocado Milkshake</p>
+          <div class="combo-items-list">
+            <span>◆ 1x Special Plate Shawarma</span>
+            <span>◆ 1x Mango Avocado Milkshake</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-price">₹350</span>
+          <button class="btn-primary add-combo-btn" onclick="addComboToCart('plt-spl', 'fms-man-avo')">Add Combo</button>
+        </div>
+      </div>
+
+      <!-- Combo 3 -->
+      <div class="combo-card reveal">
+        <div class="combo-badge">Juicy Blast Combo</div>
+        <div class="combo-info">
+          <h3>Spice &amp; Chill Combo</h3>
+          <p class="combo-desc">Peri Peri Shawarma Roll + Strawberry Lime</p>
+          <div class="combo-items-list">
+            <span>◆ 1x Peri Peri Shawarma Roll</span>
+            <span>◆ 1x Strawberry Lime</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <span class="combo-price">₹130</span>
+          <button class="btn-primary add-combo-btn" onclick="addComboToCart('sh-roll-peri', 'lime-strawberry')">Add Combo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRENDING SECTION (DYNAMIC ANALYTICS) ========== -->
+  <section id="trending">
+    <div class="section-header reveal">
+      <span class="section-tag">— Real-time Popularity —</span>
+      <h2 class="section-title">🔥 Trending Items</h2>
+    </div>
+    
+    <div class="trending-container container reveal">
+      <div class="trending-grid" id="trending-items-container">
+        <!-- Managed dynamically by script.js -->
+        <p class="trending-placeholder">Order some items to build trending analytics!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED SECTION ========== -->
+  <section id="featured">
+    <div class="section-header reveal">
+      <span class="section-tag">— Featured —</span>
+      <h2 class="section-title">Icons of the Hut</h2>
+    </div>
+
+    <div class="featured-grid">
+      <!-- Large Card — Bestseller -->
+      <div class="featured-card large">
+        <img src="images/featured-classic.jpg" alt="Classic Shawarma Roll" loading="lazy">
+        <div class="featured-overlay"></div>
+        <span class="featured-badge">Bestseller</span>
+        <div class="featured-content">
+          <div class="featured-stars">★★★★★</div>
+          <h3 class="featured-name">Classic Shawarma Roll</h3>
+          <p class="featured-desc">Tender marinated chicken, fresh veggies &amp; garlic sauce</p>
+        </div>
+      </div>
+
+      <!-- Chef's Pick -->
+      <div class="featured-card">
+        <img src="images/featured-grilled.jpg" alt="Fire-Grilled Special" loading="lazy">
+        <div class="featured-overlay"></div>
+        <span class="featured-badge">Chef's Pick</span>
+        <div class="featured-content">
+          <div class="featured-stars">★★★★★</div>
+          <h3 class="featured-name">Fire-Grilled Special</h3>
+          <p class="featured-desc">Char-grilled to perfection over open flame</p>
+        </div>
+      </div>
+
+      <!-- Most Loved -->
+      <div class="featured-card">
+        <img src="images/featured-plate.jpg" alt="Plate Shawarma" loading="lazy">
+        <div class="featured-overlay"></div>
+        <span class="featured-badge">Most Loved</span>
+        <div class="featured-content">
+          <div class="featured-stars">★★★★★</div>
+          <h3 class="featured-name">Plate Shawarma</h3>
+          <p class="featured-desc">Generous portion with rice, salad &amp; signature dip</p>
+        </div>
+      </div>
+
+      <!-- New Item -->
+      <div class="featured-card">
+        <img src="images/featured-pot.jpg" alt="Spiced Pot Shawarma" loading="lazy">
+        <div class="featured-overlay"></div>
+        <span class="featured-badge new">New</span>
+        <div class="featured-content">
+          <div class="featured-stars">★★★★★</div>
+          <h3 class="featured-name">Spiced Pot Shawarma</h3>
+          <p class="featured-desc">Slow-cooked in aromatic spices, served piping hot</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about">
+    <div class="about-container">
+      <div class="about-image-wrapper reveal">
+        <img src="images/about.jpg" alt="Fresh shawarma preparation" loading="lazy">
+        <div class="halal-badge">
+          <div class="badge-label">Certified</div>
+          <div class="badge-text">HALAL</div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="section-tag">— Our Story —</span>
+        <h2 class="about-heading">Rolled with <em>passion</em>,<br>served with pride.</h2>
+        <p class="about-description">
+          Born in the heart of Nagapattinam, Shawarma Hut brings the bold flavours of Levantine
+          street food to Tamil Nadu. We believe great shawarma starts with great ingredients —
+          marinated overnight, cooked slow, wrapped with love.
+        </p>
+
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-title">100% Halal</div>
+            <p class="feature-desc">All our meats are sourced from certified halal suppliers — quality you can trust.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-title">Daily Fresh</div>
+            <p class="feature-desc">Ingredients prepped every morning. No frozen shortcuts, ever.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-title">Authentic Spices</div>
+            <p class="feature-desc">House-blended spice mixes inspired by Levantine street food tradition.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-title">Made to Order</div>
+            <p class="feature-desc">Every roll wrapped fresh the moment you order it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact">
+    <h2 class="contact-heading reveal">Come Taste the Difference</h2>
+
+    <div class="contact-container">
+      <div class="contact-info reveal">
+        <!-- Address -->
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Opp Darling Home Appliances,<br>64/2 Neela East Street,<br>Nagapattinam</div>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 7871 611001</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 7l-10 7L2 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">shawarmahut.nagai@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening Hours Card -->
+      <div class="hours-card reveal">
+        <h3>Opening Hours</h3>
+        <p class="hours-subtitle">Fresh shawarma, every day</p>
+
+        <div class="hours-list">
+          <div class="hours-row">
+            <span class="day">Monday – Friday</span>
+            <span class="time">11:00 AM – 11:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="day">Saturday</span>
+            <span class="time">10:00 AM – 11:30 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="day">Sunday</span>
+            <span class="time">10:00 AM – 11:30 PM</span>
+          </div>
+        </div>
+
+        <a href="tel:+917871611001" class="cta-button">Call to Order — +91 7871 611001</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">Shawarma Hut</div>
+      <p class="footer-copy">&copy; 2026 Shawarma Hut, Nagapattinam. All rights reserved. | <a href="admin.html" style="color: var(--gold); border-bottom: 1px dashed var(--gold);">Admin Panel</a></p>
+      <div class="footer-halal">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        100% Halal Certified
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SLIDE-OUT CART PANEL ========== -->
+  <div class="cart-overlay" onclick="toggleCart(false)" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart-btn" onclick="toggleCart(false)">&times;</button>
+    </div>
+
+    <!-- Scrollable Items Container -->
+    <div class="cart-body">
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Rendered dynamically by script.js -->
+        <div class="empty-cart-message">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <p>Your cart is empty.</p>
+          <a href="#menu" class="btn-primary" onclick="toggleCart(false)">Explore Menu</a>
+        </div>
+      </div>
+
+      <!-- Checkout Form Panel, only visible if items in cart -->
+      <div class="cart-checkout-form" id="checkoutFormPanel" style="display: none;">
+        
+        <!-- Order Type Selection -->
+        <div class="form-group">
+          <label class="form-label">Order Type</label>
+          <div class="order-type-selector">
+            <label class="type-option">
+              <input type="radio" name="orderType" value="pickup" checked onchange="toggleOrderType()">
+              <span class="custom-radio"></span>
+              Pickup
+            </label>
+            <label class="type-option">
+              <input type="radio" name="orderType" value="delivery" onchange="toggleOrderType()">
+              <span class="custom-radio"></span>
+              Delivery (Nagapattinam only)
+            </label>
+          </div>
+        </div>
+
+        <!-- Checkout Fields -->
+        <div class="form-group">
+          <label for="custName" class="form-label">Full Name *</label>
+          <input type="text" id="custName" class="form-input" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone" class="form-label">Phone Number *</label>
+          <input type="tel" id="custPhone" class="form-input" placeholder="e.g. +91 98765 43210" required>
+        </div>
+
+        <div class="form-group" id="addressFormGroup" style="display: none;">
+          <label for="custAddress" class="form-label">Delivery Address *</label>
+          <textarea id="custAddress" class="form-input" rows="3" placeholder="Opp Darling Appliances, Nagapattinam..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNotes" class="form-label">Special Instructions (Optional)</label>
+          <textarea id="orderNotes" class="form-input" rows="2" placeholder="e.g., spicy, no onions, extra mayonnaise..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Fixed Cart Footer -->
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <!-- Delivery Validation Alert -->
+      <div class="delivery-logic-alert" id="deliveryAlert">
+        <!-- Filled by script.js -->
+      </div>
+
+      <div class="price-breakdown">
+        <div class="price-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="price-row delivery-cost-row" id="deliveryCostRow" style="display: none;">
+          <span>Delivery Fee</span>
+          <span class="gold-text">FREE</span>
+        </div>
+        <div class="price-row total-row">
+          <span>Total</span>
+          <span id="cartTotal" class="gold-text">₹0</span>
+        </div>
+      </div>
+
+      <button class="checkout-btn" onclick="submitOrder()">Place Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
